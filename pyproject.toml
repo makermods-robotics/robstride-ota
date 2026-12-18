@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "robstride-ota"
+version = "0.1.0"
+description = "A macOS command-line firmware flasher for RobStride RS10P actuators over classic CAN"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/makermods-robotics/robstride-ota"
+Issues = "https://github.com/makermods-robotics/robstride-ota/issues"
+
+[project.scripts]
+robstride-ota = "robstride_ota.cli:main"
+
+[project.optional-dependencies]
+hardware = [
+    "maker-arm @ git+https://github.com/makermods-robotics/maker-arm-sdk.git@8169bca3cdbeb995e7feca4e0704cb2c3049841a",
+]
+test = ["pytest>=8"]
+
+[tool.setuptools]
+packages = ["robstride_ota"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
